@@ -298,25 +298,25 @@ export default function ClubhouseHomePage() {
           </div>
 
           <div className="group flex flex-col items-center rounded-2xl border-2 border-[#c9a176] bg-[#fdf6e7] p-4 text-center">
-            <div className="relative flex h-28 w-28 items-end justify-center overflow-hidden pt-2">
-              <div className="flex items-end -space-x-2.5 transition-transform duration-300 group-hover:-translate-y-1.5">
+            <div className="relative flex h-28 w-28 items-end justify-center overflow-hidden pb-9">
+              <div className="flex items-end -space-x-2 transition-transform duration-300 group-hover:-translate-y-1.5">
                 <img
                   src="/art/critters/bear.jpg"
                   alt="Bear"
-                  className="h-10 w-10 rounded-full border-2 border-[#4e2b17] object-cover"
+                  className="h-9 w-9 rounded-full border-2 border-[#4e2b17] object-cover"
                 />
                 <img
                   src="/art/critters/kitty.jpg"
                   alt="Kitty"
-                  className="z-10 h-12 w-12 -translate-y-1 rounded-full border-2 border-[#4e2b17] object-cover"
+                  className="z-10 h-11 w-11 -translate-y-1 rounded-full border-2 border-[#4e2b17] object-cover"
                 />
                 <img
                   src="/art/critters/hamster.jpg"
                   alt="Hamster"
-                  className="h-10 w-10 rounded-full border-2 border-[#4e2b17] object-cover"
+                  className="h-9 w-9 rounded-full border-2 border-[#4e2b17] object-cover"
                 />
               </div>
-              <div className="absolute bottom-0 h-12 w-22 rounded-b-lg border-2 border-[#592020] bg-gradient-to-b from-[#d85c5c] to-[#be4242]">
+              <div className="absolute bottom-0 z-20 h-11 w-22 rounded-b-lg border-2 border-[#592020] bg-gradient-to-b from-[#d85c5c] to-[#be4242]">
                 <div className="mx-auto h-full w-3.5 bg-[#f9dc8c]" />
                 <div className="absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 bg-[#f9dc8c]" />
               </div>

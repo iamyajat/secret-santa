@@ -114,6 +114,16 @@ export const apiClient = {
     });
   },
 
+  async deleteCabin(id: string) {
+    if (isDemoModeActive()) return demoApi.deleteCabin(id);
+    return authFetch(`/api/cabins/${id}`, { method: "DELETE" });
+  },
+
+  async leaveCabin(id: string) {
+    if (isDemoModeActive()) return { ok: true };
+    return authFetch(`/api/cabins/${id}?action=leave`, { method: "DELETE" });
+  },
+
   async saveWishlist(id: string, wishlist: MemberWishlist) {
     if (isDemoModeActive()) return demoApi.saveWishlist(id, wishlist);
     return authFetch(`/api/cabins/${id}/wishlist`, {

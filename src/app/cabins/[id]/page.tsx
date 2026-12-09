@@ -2,6 +2,7 @@
 
 import React, { use, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import {
@@ -55,6 +56,7 @@ export default function GroupWorkspacePage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = use(params);
+  const router = useRouter();
   const { user, loading: authLoading, isDemoMode, loginWithGoogle } = useAuth();
 
   const [bundle, setBundle] = useState<CabinBundle | null>(null);
@@ -254,6 +256,20 @@ export default function GroupWorkspacePage({
             {copiedType === "ANNOUNCE" ? <Check size={13} /> : <Share2 size={13} />}
             {copiedType === "ANNOUNCE" ? "Copied" : "Share Invite"}
           </button>
+          {!cabin.isLeader && cabin.status === "OPEN" && (
+            <button
+              type="button"
+              onClick={async () => {
+                if (!window.confirm(`Leave "${cabin.name}"?`)) return;
+                await apiClient.leaveCabin(id);
+                sfx.playWoodClick();
+                router.push("/cabins");
+              }}
+              className="cursor-pointer rounded-xl border-2 border-[#d4a0a0] bg-white px-3 py-1.5 text-xs font-bold text-[#9c3030] hover:bg-[#fde8e8]"
+            >
+              Leave Cabin
+            </button>
+          )}
         </div>
       </div>
 
@@ -876,6 +892,11 @@ export default function GroupWorkspacePage({
               confetti({ particleCount: 120, spread: 95, origin: { y: 0.5 } });
               await loadAll(true);
               setActiveTab("HALL");
+            }}
+            onDeleteCabin={async () => {
+              await apiClient.deleteCabin(id);
+              sfx.playWoodClick();
+              router.push("/cabins");
             }}
             onAddDemoFriend={
               isDemoMode

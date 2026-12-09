@@ -1,12 +1,56 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { StorybookShell } from "@/components/layout/StorybookShell";
+import { getSiteUrl } from "@/lib/site-url";
+
+const siteUrl = getSiteUrl();
+
+export const viewport: Viewport = {
+  themeColor: "#C94A4A",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
-  title: "The Secret Santa Clubhouse",
+  metadataBase: siteUrl,
+  title: {
+    default: "The Secret Santa Clubhouse",
+    template: "%s | The Secret Santa Clubhouse",
+  },
   description:
-    "Host cozy, whimsical Secret Santa gift exchanges with an interactive Name-Drawing Machine, corkboard Polaroids, wishlists, anonymous mail, and snowball fights!",
+    "Gather your friends in a cozy cabin, wind up the Name-Drawing Machine, fill out wishlists, and swap secret gifts together.",
+  keywords: [
+    "Secret Santa",
+    "Secret Santa generator",
+    "Secret Santa gift exchange",
+    "holiday gift swap",
+    "wishlist",
+    "Secret Santa online",
+  ],
+  applicationName: "The Secret Santa Clubhouse",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "The Secret Santa Clubhouse",
+    title: "The Secret Santa Clubhouse",
+    description:
+      "Gather your friends in a cozy cabin, wind up the Name-Drawing Machine, and swap secret gifts together.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Secret Santa Clubhouse",
+    description:
+      "Gather your friends in a cozy cabin, wind up the Name-Drawing Machine, and swap secret gifts together.",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "Santa Clubhouse",
+    statusBarStyle: "default",
+  },
 };
 
 export default function RootLayout({

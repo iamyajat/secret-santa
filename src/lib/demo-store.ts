@@ -752,4 +752,14 @@ export const demoApi = {
     saveDb(db);
     return { ok: true };
   },
+
+  deleteCabin(id: string) {
+    const db = loadDb();
+    db.cabins = db.cabins.filter((c) => c._id !== id);
+    db.messages = db.messages.filter((m) => m.cabinId !== id);
+    db.notes = db.notes.filter((n) => n.cabinId !== id);
+    db.snowballs = db.snowballs.filter((s) => s.cabinId !== id);
+    saveDb(db);
+    return { ok: true };
+  },
 };

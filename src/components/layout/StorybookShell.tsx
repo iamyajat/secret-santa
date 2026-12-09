@@ -103,10 +103,10 @@ export function StorybookShell({ children }: { children: React.ReactNode }) {
           <FairyLights />
 
           {/* Unified Cozy Storybook App Bar */}
-          <header className="relative z-20 -mt-3 px-4 pb-4 sm:px-7 lg:px-9">
-            <div className="mx-auto flex max-w-[1220px] items-center justify-between gap-3 rounded-2xl border-[2.5px] border-[#6b3d22] bg-gradient-to-b from-[#f6e1be] to-[#ecd0a3] px-3 py-2 shadow-[0_4px_0_#59331c,0_8px_18px_rgba(58,36,24,0.14)] sm:px-4">
+          <header className="relative z-20 px-3 pb-4 pt-1 sm:-mt-2 sm:px-7 lg:px-9">
+            <div className="mx-auto flex max-w-[1220px] items-center justify-between gap-2 rounded-2xl border-[2.5px] border-[#6b3d22] bg-gradient-to-b from-[#f6e1be] to-[#ecd0a3] px-2.5 py-2 shadow-[0_4px_0_#59331c,0_8px_18px_rgba(58,36,24,0.14)] sm:gap-3 sm:px-4">
               {/* Left: Mobile Menu + Brand Wooden Plaque */}
-              <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex min-w-0 flex-1 items-center gap-2 lg:flex-initial">
                 <button
                   type="button"
                   onClick={() => {
@@ -122,19 +122,22 @@ export function StorybookShell({ children }: { children: React.ReactNode }) {
                 <Link
                   href="/"
                   onClick={() => sfx.playWoodClick()}
-                  className="wood-sign group inline-flex items-center gap-2 rounded-xl px-3.5 py-1.5 transition-transform hover:scale-[1.015] sm:px-4"
+                  className="wood-sign group inline-flex min-w-0 max-w-full items-center gap-1.5 overflow-hidden rounded-xl px-2.5 py-1.5 transition-transform hover:scale-[1.01] sm:gap-2 sm:px-4"
                 >
-                  <span className="hidden sm:inline-flex" aria-hidden="true">
+                  <span className="hidden shrink-0 sm:inline-flex" aria-hidden="true">
                     <HollySprigIcon size={20} />
                   </span>
-                  <span className="font-storybook truncate text-sm font-bold tracking-wide text-[#fff8eb] drop-shadow-[0_1.5px_0_#4e2b17] sm:text-lg">
+                  <span className="font-storybook truncate text-[13px] font-bold tracking-wide text-[#fff8eb] drop-shadow-[0_1.5px_0_#4e2b17] sm:hidden">
+                    SECRET SANTA
+                  </span>
+                  <span className="font-storybook hidden truncate text-base font-bold tracking-wide text-[#fff8eb] drop-shadow-[0_1.5px_0_#4e2b17] sm:inline lg:text-lg">
                     THE SECRET SANTA CLUBHOUSE
                   </span>
                   <span
-                    className="inline-flex transition-transform group-hover:rotate-12"
+                    className="inline-flex shrink-0 transition-transform group-hover:rotate-12"
                     aria-hidden="true"
                   >
-                    <SantaFaceIcon size={22} />
+                    <SantaFaceIcon size={20} />
                   </span>
                 </Link>
               </div>
@@ -203,10 +206,11 @@ export function StorybookShell({ children }: { children: React.ReactNode }) {
                       sfx.playWoodClick();
                       loginWithGoogle();
                     }}
-                    className="stitched-gold-btn font-storybook inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-1.5 text-sm font-bold text-[#3a2418]"
+                    className="stitched-gold-btn font-storybook inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold text-[#3a2418] sm:px-4 sm:text-sm"
                   >
-                    <SparkleStarIcon size={14} />
-                    <span>Enter Clubhouse</span>
+                    <SparkleStarIcon size={13} />
+                    <span className="sm:hidden">Sign In</span>
+                    <span className="hidden sm:inline">Enter Clubhouse</span>
                   </motion.button>
                 )}
 
@@ -317,50 +321,59 @@ export function StorybookShell({ children }: { children: React.ReactNode }) {
             {children}
           </main>
 
-          {/* Cozy Snowy Footer with Waddling Penguins */}
+          {/* Cozy Snowy Footer with Aspect-Preserved Waddling Penguins */}
           <footer className="pointer-events-none relative mt-auto w-full select-none pt-4">
-            <svg
-              viewBox="0 0 1200 90"
-              preserveAspectRatio="none"
-              className="block h-14 w-full sm:h-18"
-              aria-hidden="true"
-            >
-              <path
-                d="M 0 52 Q 190 12, 410 50 T 860 46 T 1200 34 L 1200 90 L 0 90 Z"
-                fill="#E7F1F6"
-              />
-              <path
-                d="M 0 65 Q 220 26, 490 62 T 960 54 T 1200 60 L 1200 90 L 0 90 Z"
-                fill="#FFFFFF"
-                stroke="#B6CEDB"
-                strokeWidth="2"
-              />
-              <g transform="translate(540, 40)">
-                <ellipse cx="14" cy="24" rx="10" ry="13" fill="#3D4C59" stroke="#3A2418" strokeWidth="1.6" />
-                <ellipse cx="14" cy="26" rx="6.5" ry="9" fill="#FFFDF8" />
-                <circle cx="11" cy="19" r="1.3" fill="#3A2418" />
-                <circle cx="17" cy="19" r="1.3" fill="#3A2418" />
-                <polygon points="14,20 11.5,23 16.5,23" fill="#E5A93B" />
-                <rect x="8" y="23" width="12" height="3.2" rx="1.5" fill="#C94A4A" />
-              </g>
-              <g transform="translate(586, 44)">
-                <ellipse cx="12" cy="22" rx="9" ry="12" fill="#3D4C59" stroke="#3A2418" strokeWidth="1.6" />
-                <ellipse cx="12" cy="24" rx="5.8" ry="8.2" fill="#FFFDF8" />
-                <circle cx="9.5" cy="17.5" r="1.2" fill="#3A2418" />
-                <circle cx="14.5" cy="17.5" r="1.2" fill="#3A2418" />
-                <polygon points="12,18.5 10,21 14,21" fill="#E5A93B" />
-                <rect x="7" y="21" width="10" height="3" rx="1.5" fill="#3D6B4E" />
-              </g>
-              <g transform="translate(626, 42)">
-                <ellipse cx="13" cy="23" rx="9.5" ry="12.5" fill="#3D4C59" stroke="#3A2418" strokeWidth="1.6" />
-                <ellipse cx="13" cy="25" rx="6" ry="8.5" fill="#FFFDF8" />
-                <circle cx="10.5" cy="18" r="1.2" fill="#3A2418" />
-                <circle cx="15.5" cy="18" r="1.2" fill="#3A2418" />
-                <polygon points="13,19 11,21.5 15,21.5" fill="#E5A93B" />
-                <rect x="8" y="22" width="10" height="3" rx="1.5" fill="#F9DC8C" />
-              </g>
-            </svg>
-            <div className="pointer-events-auto flex items-center justify-center gap-1.5 bg-white/95 pb-3 text-center text-xs font-bold text-[#7c5c46]">
+            <div className="relative h-14 w-full sm:h-18">
+              <svg
+                viewBox="0 0 1200 90"
+                preserveAspectRatio="none"
+                className="block h-full w-full"
+                aria-hidden="true"
+              >
+                <path
+                  d="M 0 52 Q 190 12, 410 50 T 860 46 T 1200 34 L 1200 90 L 0 90 Z"
+                  fill="#E7F1F6"
+                />
+                <path
+                  d="M 0 65 Q 220 26, 490 62 T 960 54 T 1200 60 L 1200 90 L 0 90 Z"
+                  fill="#FFFFFF"
+                  stroke="#B6CEDB"
+                  strokeWidth="2"
+                />
+              </svg>
+              {/* Centered unstretched penguins */}
+              <svg
+                viewBox="0 0 130 50"
+                className="pointer-events-none absolute bottom-0 left-1/2 h-11 w-28 -translate-x-1/2 sm:h-12 sm:w-32"
+                aria-hidden="true"
+              >
+                <g transform="translate(8, 8)">
+                  <ellipse cx="14" cy="24" rx="10" ry="13" fill="#3D4C59" stroke="#3A2418" strokeWidth="1.6" />
+                  <ellipse cx="14" cy="26" rx="6.5" ry="9" fill="#FFFDF8" />
+                  <circle cx="11" cy="19" r="1.3" fill="#3A2418" />
+                  <circle cx="17" cy="19" r="1.3" fill="#3A2418" />
+                  <polygon points="14,20 11.5,23 16.5,23" fill="#E5A93B" />
+                  <rect x="8" y="23" width="12" height="3.2" rx="1.5" fill="#C94A4A" />
+                </g>
+                <g transform="translate(52, 12)">
+                  <ellipse cx="12" cy="22" rx="9" ry="12" fill="#3D4C59" stroke="#3A2418" strokeWidth="1.6" />
+                  <ellipse cx="12" cy="24" rx="5.8" ry="8.2" fill="#FFFDF8" />
+                  <circle cx="9.5" cy="17.5" r="1.2" fill="#3A2418" />
+                  <circle cx="14.5" cy="17.5" r="1.2" fill="#3A2418" />
+                  <polygon points="12,18.5 10,21 14,21" fill="#E5A93B" />
+                  <rect x="7" y="21" width="10" height="3" rx="1.5" fill="#3D6B4E" />
+                </g>
+                <g transform="translate(90, 10)">
+                  <ellipse cx="13" cy="23" rx="9.5" ry="12.5" fill="#3D4C59" stroke="#3A2418" strokeWidth="1.6" />
+                  <ellipse cx="13" cy="25" rx="6" ry="8.5" fill="#FFFDF8" />
+                  <circle cx="10.5" cy="18" r="1.2" fill="#3A2418" />
+                  <circle cx="15.5" cy="18" r="1.2" fill="#3A2418" />
+                  <polygon points="13,19 11,21.5 15,21.5" fill="#E5A93B" />
+                  <rect x="8" y="22" width="10" height="3" rx="1.5" fill="#F9DC8C" />
+                </g>
+              </svg>
+            </div>
+            <div className="pointer-events-auto flex items-center justify-center gap-1.5 bg-white/95 px-4 pb-3 text-center text-xs font-bold text-[#7c5c46]">
               <span>Made with hot cocoa, twinkling lights &amp; holiday mischief · The Secret Santa Clubhouse</span>
               <PineTreeIcon size={14} />
             </div>

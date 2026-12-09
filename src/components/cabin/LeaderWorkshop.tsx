@@ -33,6 +33,7 @@ interface LeaderWorkshopProps {
   onLockAndSpin: () => Promise<void>;
   onUnlock: (forceReset: boolean) => Promise<void>;
   onRevealAll: () => Promise<void>;
+  onDeleteCabin: () => Promise<void>;
   onAddDemoFriend?: (nickname: string, critterId: string) => Promise<void>;
 }
 
@@ -45,6 +46,7 @@ export function LeaderWorkshop({
   onLockAndSpin,
   onUnlock,
   onRevealAll,
+  onDeleteCabin,
   onAddDemoFriend,
 }: LeaderWorkshopProps) {
   const { cabin, feasibility } = bundle;
@@ -60,6 +62,7 @@ export function LeaderWorkshop({
   const [busy, setBusy] = useState(false);
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
   const [confirmGiftDayOpen, setConfirmGiftDayOpen] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
   const memberName = (uid: string) =>
     cabin.members.find((m) => m.uid === uid)?.nickname ?? uid;
@@ -469,6 +472,69 @@ export function LeaderWorkshop({
           </div>
         </div>
       )}
+
+      {/* Delete Cabin */}
+      <div className="rounded-2xl border-2 border-[#e0b2b2] bg-[#fff5f5] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h4 className="font-storybook text-base font-bold text-[#7c2323]">
+              Delete Cabin
+            </h4>
+            <p className="text-xs font-semibold text-[#8c4343]">
+              Permanently removes this cabin, all matches, wishlists, notes, and secret mail.
+            </p>
+          </div>
+          {!confirmDeleteOpen && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                sfx.playWoodClick();
+                setConfirmDeleteOpen(true);
+              }}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border-2 border-[#9c3030] bg-white px-4 py-2 text-xs font-extrabold text-[#9c3030] hover:bg-[#fde8e8]"
+            >
+              <Trash2 size={14} />
+              Delete Cabin
+            </button>
+          )}
+        </div>
+
+        {confirmDeleteOpen && (
+          <div className="mt-3 rounded-xl border-2 border-[#c94a4a] bg-white p-3.5">
+            <p className="font-storybook text-sm font-bold text-[#7c2323]">
+              Delete &ldquo;{cabin.name}&rdquo; permanently?
+            </p>
+            <p className="mt-0.5 text-xs font-semibold text-[#8c4343]">
+              This cannot be undone.
+            </p>
+            <div className="mt-3 flex gap-2">
+              <button
+                type="button"
+                disabled={busy}
+                onClick={async () => {
+                  setBusy(true);
+                  try {
+                    await onDeleteCabin();
+                  } finally {
+                    setBusy(false);
+                  }
+                }}
+                className="stitched-red-btn cursor-pointer rounded-lg px-4 py-1.5 text-xs font-bold disabled:opacity-60"
+              >
+                {busy ? "Deleting..." : "Yes, Delete Cabin"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmDeleteOpen(false)}
+                className="cursor-pointer rounded-lg border border-[#a0623b] bg-white px-4 py-1.5 text-xs font-bold text-[#4e2b17]"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
