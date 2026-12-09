@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+:root {
+  --parchment: #fdf6e7;
+  --parchment-deep: #f4e5c8;
+  --ink: #3a2418;
+  --ink-soft: #6b4b38;
+  --wood-light: #c88753;
+  --wood-mid: #a0623b;
+  --wood-dark: #6b3d22;
+  --cranberry: #c94a4a;
+  --cranberry-dark: #9c3030;
+  --pine: #3d6b4e;
+  --pine-dark: #2a4d37;
+  --honey: #f9dc8c;
+  --gold: #e5a93b;
+  --mint: #b8e0d2;
+  --blush: #f4c2c2;
+  --cork: #c7935e;
+}
+
+body {
+  background-color: #f6ead4;
+  color: var(--ink);
+  font-family: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-storybook {
+  font-family: "Fredoka", ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+}
+
+.font-hand {
+  font-family: "Patrick Hand", "Chalkboard SE", "Comic Sans MS", cursive, sans-serif;
+}
+
+/* Warm speckled parchment paper texture */
+.bg-parchment {
+  background-color: #fdf6e7;
+  background-image:
+    radial-gradient(rgba(160, 98, 59, 0.055) 1px, transparent 0),
+    radial-gradient(rgba(201, 74, 74, 0.03) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 253, 248, 0.7) 0%, rgba(244, 229, 200, 0.35) 100%);
+  background-size: 26px 26px, 41px 41px, 100% 100%;
+  background-position: 0 0, 13px 17px, 0 0;
+}
+
+/* Festive candy-cane framing */
+.candy-cane-border {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #cb4b4b 0px,
+    #cb4b4b 14px,
+    #fffdf7 14px,
+    #fffdf7 28px
+  );
+}
+
+/* Tactile corkboard surface */
+.bg-corkboard {
+  background-color: #c58f5a;
+  background-image:
+    radial-gradient(rgba(82, 46, 22, 0.16) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(255, 236, 205, 0.22) 1px, transparent 1px),
+    radial-gradient(rgba(107, 61, 34, 0.12) 2px, transparent 2px);
+  background-size: 16px 16px, 23px 23px, 37px 37px;
+  background-position: 0 0, 7px 11px, 13px 5px;
+  box-shadow:
+    inset 0 4px 16px rgba(68, 36, 16, 0.35),
+    0 8px 20px rgba(58, 36, 24, 0.18);
+}
+
+/* Hand-crafted wooden signboard */
+.wood-sign {
+  background: linear-gradient(180deg, #c6834e 0%, #a86638 48%, #915229 100%);
+  border: 2.5px solid #4e2b17;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 228, 192, 0.45),
+    inset 0 -3px 0 rgba(78, 43, 23, 0.35),
+    0 4px 0 #5b331b,
+    0 7px 14px rgba(58, 36, 24, 0.2);
+}
+
+/* Lighter stitched wooden nav plank */
+.wood-plank {
+  background: linear-gradient(180deg, #f3cfa1 0%, #e4b47c 55%, #d59d63 100%);
+  border: 2.5px solid #59331c;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 248, 233, 0.65),
+    inset 0 -2px 0 rgba(120, 68, 33, 0.28),
+    0 3px 0 #59331c,
+    0 5px 10px rgba(58, 36, 24, 0.15);
+}
+
+.wood-plank:hover {
+  background: linear-gradient(180deg, #f7dab2 0%, #eac08a 55%, #dca76f 100%);
+}
+
+/* Cozy golden stitched button */
+.stitched-gold-btn {
+  background: linear-gradient(180deg, #fce094 0%, #f1c463 100%);
+  border: 2.5px solid #59331c;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 250, 235, 0.65),
+    0 4px 0 #6b3d22,
+    0 7px 14px rgba(58, 36, 24, 0.18);
+}
+
+.stitched-gold-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 250, 235, 0.65),
+    0 2px 0 #6b3d22;
+}
+
+/* Cranberry stitched button */
+.stitched-red-btn {
+  background: linear-gradient(180deg, #d85c5c 0%, #be4242 100%);
+  border: 2.5px solid #592020;
+  color: #fffdf8;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 224, 224, 0.35),
+    0 4px 0 #6e2424,
+    0 7px 14px rgba(58, 36, 24, 0.22);
+}
+
+.stitched-red-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #6e2424;
+}
+
+/* Pine green stitched button */
+.stitched-pine-btn {
+  background: linear-gradient(180deg, #4f8562 0%, #3a684b 100%);
+  border: 2.5px solid #22402d;
+  color: #fffdf8;
+  box-shadow:
+    inset 0 2px 0 rgba(220, 250, 230, 0.3),
+    0 4px 0 #23422e,
+    0 7px 14px rgba(58, 36, 24, 0.2);
+}
+
+.stitched-pine-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #23422e;
+}
+
+/* Parchment storybook card */
+.storybook-card {
+  background-color: #fffbf2;
+  border: 2.5px solid #6b442b;
+  box-shadow:
+    0 4px 0 #7b4e31,
+    0 10px 24px rgba(58, 36, 24, 0.1);
+}
+
+/* Masking tape strip */
+.masking-tape {
+  background: rgba(250, 236, 198, 0.82);
+  border-left: 1px dashed rgba(138, 99, 64, 0.35);
+  border-right: 1px dashed rgba(138, 99, 64, 0.35);
+  box-shadow: 0 1px 3px rgba(58, 36, 24, 0.16);
+}
+
+/* Polaroid card shadow */
+.polaroid-card {
+  background: #fffdf8;
+  border: 2px solid #5e3d28;
+  box-shadow:
+    2px 4px 0 rgba(58, 36, 24, 0.22),
+    0 8px 16px rgba(58, 36, 24, 0.16);
+}
+
+/* Subtle ambient snowfall animation */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(105vh) translateX(28px);
+    opacity: 0;
+  }
+}
+
+.animate-snowfall {
+  animation: snowfall var(--snow-duration, 12s) linear infinite;
+  animation-delay: var(--snow-delay, 0s);
+}
+
+@keyframes gentle-sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.animate-sway {
+  transform-origin: top center;
+  animation: gentle-sway 4.2s ease-in-out infinite;
+}
+
+@keyframes bulb-twinkle {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 5px currentColor);
+    opacity: 0.92;
+  }
+  50% {
+    filter: drop-shadow(0 0 11px currentColor);
+    opacity: 1;
+  }
+}
+
+.animate-twinkle {
+  animation: bulb-twinkle 2.6s ease-in-out infinite;
+}
